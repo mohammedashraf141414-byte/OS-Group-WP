@@ -150,7 +150,8 @@ export const UI_COPY = {
     processTitle: { en: 'FOUR-STAGE MANDATE PROTOCOL', ar: 'بروتوكول التنفيذ عبر أربع مراحل' },
   },
   partners: {
-    tag: { en: '05 // PARTNERS & TESTIMONIALS', ar: '05 // الشركاء وشهادات العملاء' },
+    /* tag: { en: '05 // PARTNERS & TESTIMONIALS', ar: '05 // الشركاء وشهادات العملاء' }, */
+    tag: { en: '05 // BANKING ALIGNMENT & SECTORS', ar: '05 // الجهات والقطاعات المالية' },
     heading: {
       en: 'Trusted by corporate treasuries and aligned with commercial lending standards.',
       ar: 'ثقة الإدارات المالية وتوافق تام مع معايير البنوك ومؤسسات التمويل.',

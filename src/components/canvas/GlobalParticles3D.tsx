@@ -38,7 +38,7 @@ export const GlobalParticles3D = memo(function GlobalParticles3D() {
 
     const DEPTH = 1000;
     const FOV = 520;
-    const COUNT = 95;
+    const COUNT = window.innerWidth < 640 ? 48 : 95;
     const particles: DepthParticle[] = [];
 
     const initParticles = () => {

@@ -1,20 +1,22 @@
-import { memo, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, Quote } from 'lucide-react';
+import { memo /* , useState */ } from 'react';
+import { /* AnimatePresence, */ motion } from 'framer-motion';
+/* import { ArrowLeft, ArrowRight, Quote } from 'lucide-react'; */
 import type { Locale } from '../../types/content';
-import { ECOSYSTEM_SECTORS, TESTIMONIALS, UI_COPY, pickText } from '../../data/siteContent';
+import { ECOSYSTEM_SECTORS, /* TESTIMONIALS, */ UI_COPY, pickText } from '../../data/siteContent';
 
 interface PartnersSectionProps {
   locale: Locale;
 }
 
 export const PartnersSection = memo(function PartnersSection({ locale }: PartnersSectionProps) {
+  /* Testimonials state temporarily commented out until real client quotes are added
   const [activeIndex, setActiveIndex] = useState(0);
   const current = TESTIMONIALS[activeIndex];
 
   const handleNext = () => setActiveIndex((prev) => (prev + 1) % TESTIMONIALS.length);
   const handlePrev = () =>
     setActiveIndex((prev) => (prev - 1 + TESTIMONIALS.length) % TESTIMONIALS.length);
+  */
 
   return (
     <section
@@ -60,7 +62,7 @@ export const PartnersSection = memo(function PartnersSection({ locale }: Partner
           </div>
         </div>
 
-        {/* Smooth Testimonials Slider */}
+        {/* Testimonials Slider temporarily commented out (sample testimonials preserved in siteContent.ts)
         <div className="mt-10 rounded-2xl border border-tertiary bg-surface/80 p-6 backdrop-blur-sm sm:p-10">
           <div className="flex items-center justify-between gap-4 border-b border-tertiary/80 pb-5">
             <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-primary/40 bg-primary/10 text-primary">
@@ -131,6 +133,7 @@ export const PartnersSection = memo(function PartnersSection({ locale }: Partner
             </AnimatePresence>
           </div>
         </div>
+        */}
       </div>
     </section>
   );

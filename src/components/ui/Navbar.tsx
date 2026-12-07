@@ -53,7 +53,7 @@ export const Navbar = memo(function Navbar({
     { id: 'services', label: pickText(UI_COPY.nav.services, locale) },
     /* { id: 'cases', label: pickText(UI_COPY.nav.cases, locale) }, */
     { id: 'why-us', label: pickText(UI_COPY.nav.whyUs, locale) },
-    { id: 'partners', label: pickText(UI_COPY.nav.testimonials, locale) },
+    /* { id: 'partners', label: pickText(UI_COPY.nav.testimonials, locale) }, */
     { id: 'contact', label: pickText(UI_COPY.nav.contact, locale) },
   ];
 
