@@ -96,9 +96,11 @@ export const UI_COPY = {
           /* PREVIOUS REACH COPY (preserved in comments):
           en: 'Active working alignment across 18+ commercial banks, Islamic finance divisions, and tier-one leasing & factoring institutions.',
           ar: 'تواصل وتنسيق مباشر مع أكثر من 18 بنكًا تجاريًا وإسلاميًا وشركات التأجير التمويلي والتخصيم الكبرى.',
-          */
           en: 'Active working alignment across 36 commercial & Islamic banks and 28 financing, leasing, and factoring institutions.',
           ar: 'تواصل وتنسيق مباشر مع 36 بنكًا تجاريًا وإسلاميًا و28 شركة تمويل وتأجير تمويلي وتخصيم.',
+          */
+          en: 'Active working alignment across commercial & Islamic banks, financial leasing houses, and factoring institutions.',
+          ar: 'تواصل وتنسيق مباشر مع البنوك التجارية والإسلامية وشركات التأجير التمويلي والتخصيم الكبرى.',
         },
       },
       {
@@ -731,6 +733,7 @@ export const KEY_METRICS: MetricItem[] = [
       ar: 'نتطلع لهيكلة تسهيلات تمويلية تصل إلى 500 مليون جنيه',
     },
   },
+  /* PREVIOUS 36 BANKS & 28 FINANCING COMPANIES COUNTERS (preserved in comments):
   {
     id: 'banks',
     code: 'KPI-03',
@@ -753,6 +756,32 @@ export const KEY_METRICS: MetricItem[] = [
     note: {
       en: 'Active partnerships with leasing, factoring & NBFI institutions',
       ar: 'شركات تأجير تمويلي وتخصيم ومؤسسات تمويل معتمدة',
+    },
+  },
+  */
+  {
+    id: 'response-sla',
+    code: 'KPI-03',
+    value: 24,
+    prefix: { en: '< ', ar: 'خلال ' },
+    suffix: { en: ' Hours', ar: ' ساعة' },
+    decimals: 0,
+    label: { en: 'Rapid Advisory Response', ar: 'استجابة سريعة لطلبات التمويل' },
+    note: {
+      en: 'Preliminary credit eligibility review and feedback within 24 hours',
+      ar: 'تقييم مبدئي للجاهزية الائتمانية والرد الكامل خلال 24 ساعة',
+    },
+  },
+  {
+    id: 'work-week',
+    code: 'KPI-04',
+    value: 5,
+    suffix: { en: ' Days / Wk', ar: ' أيام / أسبوع' },
+    decimals: 0,
+    label: { en: 'Dedicated Operating Schedule', ar: 'أيام عمل متواصلة أسبوعيًا' },
+    note: {
+      en: 'Full Sunday–Thursday advisory & banking desk follow-up',
+      ar: 'متابعة مستمرة للملفات البنكية من الأحد إلى الخميس',
     },
   },
 ];
