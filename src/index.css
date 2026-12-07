@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-primary: #D4AF73;
+  --color-primary-light: #E6CB9A;
+  --color-primary-dark: #B08B4F;
+  --color-secondary: #886239;
+  --color-secondary-light: #AA7E4E;
+  --color-tertiary: #383838;
+  --color-neutral: #2F2F2F;
+
+  --color-canvas: #151515;
+  --color-surface: #1E1E1E;
+  --color-surface-elevated: #252525;
+  --color-ink: #EBE8E2;
+  --color-ink-secondary: #B4AEA4;
+  --color-ink-muted: #7C776F;
+  --color-inverted: #E6E4DF;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    background-color: #151515;
+    color: #EBE8E2;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html[dir="rtl"] body {
+    font-family: "IBM Plex Sans Arabic", "Plus Jakarta Sans", sans-serif;
+  }
+
+  html[dir="rtl"] .font-display {
+    font-family: "IBM Plex Sans Arabic", "Outfit", sans-serif;
+  }
+
+  /* Override Tailwind v4 button cursor:default so all buttons, links, and interactive cards use pointer */
+  a,
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  select:not(:disabled),
+  input[type="submit"]:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  /* Custom subtle editorial scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #151515;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #2F2F2F;
+    border-radius: 4px;
+    border: 2px solid #151515;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #886239;
+  }
+}
+
+/* Architectural hairline grid surface for subtle depth without AI glow tropes */
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(56, 56, 56, 0.24) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 56, 56, 0.24) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Tabular numbers for financial precision */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 38s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
