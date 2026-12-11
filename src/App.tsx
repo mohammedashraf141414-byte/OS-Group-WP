@@ -4,6 +4,7 @@ import type { Locale } from './types/content';
 import { GlobalParticles3D } from './components/canvas/GlobalParticles3D';
 import { Navbar } from './components/ui/Navbar';
 import { WelcomeSplash } from './components/ui/WelcomeSplash';
+import { WhatsAppGateModal } from './components/ui/WhatsAppGateModal';
 import { PageLoader } from './components/ui/PageLoader';
 import { HeroSection } from './components/sections/HeroSection';
 import { AboutSection } from './components/sections/AboutSection';
@@ -44,6 +45,7 @@ const SLIDE_TRANSITION = {
 export function App() {
   const [locale, setLocale] = useState<Locale>('en');
   const [showSplash, setShowSplash] = useState(true);
+  const [waGateUnlocked, setWaGateUnlocked] = useState(false);
   const [pageLoadingLabel, setPageLoadingLabel] = useState<string | null>(null);
   const [route, setRoute] = useState<RouteState>(() => parseHashRoute());
   const [slideMode, setSlideMode] = useState<'none' | 'about-forward' | 'about-back'>('none');
@@ -53,6 +55,14 @@ export function App() {
     document.documentElement.lang = locale;
     document.documentElement.dir = locale === 'ar' ? 'rtl' : 'ltr';
   }, [locale]);
+
+  useEffect(() => {
+    const locked = showSplash || !waGateUnlocked;
+    document.body.style.overflow = locked ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [showSplash, waGateUnlocked]);
 
   useEffect(() => {
     const onHashChange = () => {
@@ -73,6 +83,10 @@ export function App() {
 
   const handleSplashComplete = useCallback(() => {
     setShowSplash(false);
+  }, []);
+
+  const handleUnlockGate = useCallback(() => {
+    setWaGateUnlocked(true);
   }, []);
 
   const triggerPageLoader = useCallback((label: string, onSwitch: () => void) => {
@@ -168,6 +182,17 @@ export function App() {
           )}
         </AnimatePresence>
 
+        {/* Mandatory WhatsApp Consultation Gate Box right after Splash */}
+        <AnimatePresence>
+          {!showSplash && !waGateUnlocked && (
+            <WhatsAppGateModal
+              locale={locale}
+              onToggleLocale={toggleLocale}
+              onUnlock={handleUnlockGate}
+            />
+          )}
+        </AnimatePresence>
+
         {/* Page-to-Page Branded Transition Loader */}
         <AnimatePresence>
           {pageLoadingLabel && <PageLoader label={pageLoadingLabel} />}
@@ -176,90 +201,92 @@ export function App() {
         {/* Global 3D Sculptural Brand & Particles Backdrop */}
         <GlobalParticles3D />
 
-        <Navbar
-          locale={locale}
-          onToggleLocale={toggleLocale}
-          currentView={route.view}
-          onNavigateHome={navigateHome}
-        />
+        <div inert={showSplash || !waGateUnlocked || undefined}>
+          <Navbar
+            locale={locale}
+            onToggleLocale={toggleLocale}
+            currentView={route.view}
+            onNavigateHome={navigateHome}
+          />
 
-        <div className="relative overflow-x-hidden">
-          <AnimatePresence mode="popLayout" initial={false}>
-            {route.view === 'home' && (
-              <motion.main
-                key="home-view"
-                initial={
-                  slideMode === 'about-back'
-                    ? { x: '-100%', opacity: 0.4 }
-                    : { opacity: 0 }
-                }
-                animate={{ x: '0%', opacity: 1 }}
-                exit={
-                  slideMode === 'about-forward'
-                    ? { x: '-100%', opacity: 0.35 }
-                    : { opacity: 0 }
-                }
-                transition={SLIDE_TRANSITION}
-                className="relative z-10 w-full"
-              >
-                <HeroSection
-                  locale={locale}
-                  /* onScrollToCases={() => navigateHome('cases')} */
-                />
-                <AboutSection locale={locale} onLearnMore={openAboutPage} />
-                <ServicesSection locale={locale} />
-                {/* Projects / Portfolio section temporarily commented out
-                <CaseStudiesSection locale={locale} onSelectCase={openCaseDetail} />
-                */}
-                <WhyUsSection locale={locale} />
-                <PartnersSection locale={locale} />
-                <ContactSection locale={locale} />
-              </motion.main>
-            )}
-
-            {route.view === 'about' && (
-              <motion.div
-                key="about-view"
-                initial={{ x: '100%', opacity: 0.6 }}
-                animate={{ x: '0%', opacity: 1 }}
-                exit={{ x: '100%', opacity: 0.6 }}
-                transition={SLIDE_TRANSITION}
-                className="relative z-10 w-full border-s border-tertiary/70 bg-canvas/50 backdrop-blur-[2px]"
-              >
-                <Suspense fallback={<PageLoader label="OS GROUP // ABOUT" />}>
-                  <AboutPage
+          <div className="relative overflow-x-hidden">
+            <AnimatePresence mode="popLayout" initial={false}>
+              {route.view === 'home' && (
+                <motion.main
+                  key="home-view"
+                  initial={
+                    slideMode === 'about-back'
+                      ? { x: '-100%', opacity: 0.4 }
+                      : { opacity: 0 }
+                  }
+                  animate={{ x: '0%', opacity: 1 }}
+                  exit={
+                    slideMode === 'about-forward'
+                      ? { x: '-100%', opacity: 0.35 }
+                      : { opacity: 0 }
+                  }
+                  transition={SLIDE_TRANSITION}
+                  className="relative z-10 w-full"
+                >
+                  <HeroSection
                     locale={locale}
-                    onBackHome={() => navigateHome('about')}
+                    /* onScrollToCases={() => navigateHome('cases')} */
                   />
-                </Suspense>
-              </motion.div>
-            )}
+                  <AboutSection locale={locale} onLearnMore={openAboutPage} />
+                  <ServicesSection locale={locale} />
+                  {/* Projects / Portfolio section temporarily commented out
+                  <CaseStudiesSection locale={locale} onSelectCase={openCaseDetail} />
+                  */}
+                  <WhyUsSection locale={locale} />
+                  <PartnersSection locale={locale} />
+                  <ContactSection locale={locale} />
+                </motion.main>
+              )}
 
-            {/* Case Detail Page route temporarily commented out
-            {route.view === 'case' && (
-              <motion.div
-                key={`case-${route.slug}`}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.3 }}
-                className="relative z-10 w-full"
-              >
-                <Suspense fallback={<PageLoader label="OS GROUP // TRANSACTION" />}>
-                  <CaseDetailPage
-                    slug={route.slug}
-                    locale={locale}
-                    onBackHome={() => navigateHome('cases')}
-                    onSelectCase={openCaseDetail}
-                  />
-                </Suspense>
-              </motion.div>
-            )}
-            */}
-          </AnimatePresence>
+              {route.view === 'about' && (
+                <motion.div
+                  key="about-view"
+                  initial={{ x: '100%', opacity: 0.6 }}
+                  animate={{ x: '0%', opacity: 1 }}
+                  exit={{ x: '100%', opacity: 0.6 }}
+                  transition={SLIDE_TRANSITION}
+                  className="relative z-10 w-full border-s border-tertiary/70 bg-canvas/50 backdrop-blur-[2px]"
+                >
+                  <Suspense fallback={<PageLoader label="OS GROUP // ABOUT" />}>
+                    <AboutPage
+                      locale={locale}
+                      onBackHome={() => navigateHome('about')}
+                    />
+                  </Suspense>
+                </motion.div>
+              )}
+
+              {/* Case Detail Page route temporarily commented out
+              {route.view === 'case' && (
+                <motion.div
+                  key={`case-${route.slug}`}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.3 }}
+                  className="relative z-10 w-full"
+                >
+                  <Suspense fallback={<PageLoader label="OS GROUP // TRANSACTION" />}>
+                    <CaseDetailPage
+                      slug={route.slug}
+                      locale={locale}
+                      onBackHome={() => navigateHome('cases')}
+                      onSelectCase={openCaseDetail}
+                    />
+                  </Suspense>
+                </motion.div>
+              )}
+              */}
+            </AnimatePresence>
+          </div>
+
+          <Footer locale={locale} onNavigateHome={navigateHome} />
         </div>
-
-        <Footer locale={locale} onNavigateHome={navigateHome} />
       </div>
     </MotionConfig>
   );
